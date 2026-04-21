@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Studio — Original Paintings & Portraits</title>
+  <meta name="description" content="Original oil and acrylic paintings, portraits, and custom commissions. Worldwide shipping. Crypto payments accepted.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ─── NAVBAR ─── -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner container">
+      <button class="nav-logo" onclick="navigate('home')" aria-label="Home">STUDIO</button>
+      <div class="nav-links">
+        <button onclick="navigate('paintings')">Paintings</button>
+        <button onclick="navigate('portraits')">Portraits</button>
+        <button onclick="navigate('to-order')">Custom Order</button>
+        <button onclick="navigate('about')">About</button>
+        <button onclick="navigate('contact')">Contact</button>
+      </div>
+      <a href="admin.html" class="nav-admin-link">Admin</a>
+      <button class="hamburger" id="hamburger" onclick="toggleMobileNav()" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+      <button onclick="navigate('paintings'); closeMobileNav()">Paintings</button>
+      <button onclick="navigate('portraits'); closeMobileNav()">Portraits</button>
+      <button onclick="navigate('to-order'); closeMobileNav()">Custom Order</button>
+      <button onclick="navigate('about'); closeMobileNav()">About</button>
+      <button onclick="navigate('contact'); closeMobileNav()">Contact</button>
+      <a href="admin.html" class="mobile-admin-link">Admin Panel</a>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════ HOME ═══════════════════════════════ -->
+  <section id="section-home" class="page-section active">
+
+    <!-- Hero -->
+    <div class="hero">
+      <div class="hero-bg">
+        <img src="https://picsum.photos/seed/hero_studio_art/1920/1080" alt="" aria-hidden="true" class="hero-img" loading="eager">
+        <div class="hero-overlay"></div>
+        <div class="hero-grain"></div>
+      </div>
+      <div class="hero-content container">
+        <p class="hero-eyebrow reveal">Original Art · Worldwide Shipping</p>
+        <h1 class="hero-title reveal reveal-d1">
+          Paintings<br><em>born from</em><br>silence
+        </h1>
+        <p class="hero-subtitle reveal reveal-d2">
+          Hand-crafted originals. Custom portraits on commission.<br>
+          Crypto payments. Delivered anywhere.
+        </p>
+        <div class="hero-ctas reveal reveal-d3">
+          <button class="btn-primary" onclick="navigate('paintings')">View Paintings</button>
+          <button class="btn-outline" onclick="navigate('portraits')">View Portraits</button>
+          <button class="btn-ghost" onclick="navigate('to-order')">Custom Order</button>
+        </div>
+      </div>
+      <div class="hero-scroll">
+        <span>Scroll</span>
+        <div class="scroll-line"></div>
+      </div>
+    </div>
+
+    <!-- Category Cards -->
+    <div class="categories-wrap">
+      <div class="container">
+        <p class="section-label reveal">Collections</p>
+        <div class="categories-grid">
+          <div class="category-card reveal reveal-d0" onclick="navigate('paintings')" tabindex="0" role="button" aria-label="View Paintings">
+            <div class="cat-img-wrap">
+              <img src="https://picsum.photos/seed/cat_paintings_dark/800/600" alt="Paintings collection" loading="lazy">
+            </div>
+            <div class="cat-info">
+              <h3>Paintings</h3>
+              <p>Original oils & acrylics</p>
+              <span class="cat-arrow">→</span>
+            </div>
+          </div>
+          <div class="category-card reveal reveal-d1" onclick="navigate('portraits')" tabindex="0" role="button" aria-label="View Portraits">
+            <div class="cat-img-wrap">
+              <img src="https://picsum.photos/seed/cat_portraits_dark/800/600" alt="Portraits collection" loading="lazy">
+            </div>
+            <div class="cat-info">
+              <h3>Portraits</h3>
+              <p>Intimate character studies</p>
+              <span class="cat-arrow">→</span>
+            </div>
+          </div>
+          <div class="category-card reveal reveal-d2" onclick="navigate('to-order')" tabindex="0" role="button" aria-label="Custom Order">
+            <div class="cat-img-wrap">
+              <img src="https://picsum.photos/seed/cat_custom_order/800/600" alt="Custom paintings to order" loading="lazy">
+            </div>
+            <div class="cat-info">
+              <h3>Custom Order</h3>
+              <p>Commission a bespoke work</p>
+              <span class="cat-arrow">→</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Featured Works -->
+    <div class="featured-wrap">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-label">Featured Works</p>
+          <h2 class="section-title">Selected pieces</h2>
+        </div>
+        <div class="gallery-grid" id="featuredGrid"></div>
+        <div class="featured-cta reveal">
+          <button class="btn-outline" onclick="navigate('paintings')">View all paintings →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- How It Works -->
+    <div class="how-wrap">
+      <div class="container">
+        <p class="section-label reveal">Process</p>
+        <h2 class="section-title reveal">How it works</h2>
+        <div class="steps-grid">
+          <div class="step-card reveal reveal-d0">
+            <div class="step-num">01</div>
+            <h3>Browse & Choose</h3>
+            <p>Explore original paintings and portraits. Each work is one-of-a-kind, signed and certified.</p>
+          </div>
+          <div class="step-card reveal reveal-d1">
+            <div class="step-num">02</div>
+            <h3>Secure Payment</h3>
+            <p>Pay with Bitcoin or Ethereum. Simple, private, and accepted worldwide without borders.</p>
+          </div>
+          <div class="step-card reveal reveal-d2">
+            <div class="step-num">03</div>
+            <h3>Worldwide Delivery</h3>
+            <p>Your artwork is carefully packed and shipped anywhere on the planet, fully insured.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Shipping Banner -->
+    <div class="shipping-banner reveal">
+      <div class="container">
+        <div class="shipping-inner">
+          <span class="shipping-icon">✈</span>
+          <div class="shipping-text">
+            <strong>Worldwide Shipping Included</strong>
+            <p>Every original artwork ships internationally — carefully packaged, fully insured, tracked end-to-end.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ═══════════════════════════════ PAINTINGS ═══════════════════════════════ -->
+  <section id="section-paintings" class="page-section hidden">
+    <div class="gallery-page-header container">
+      <button class="back-btn" onclick="navigate('home')">← Back</button>
+      <p class="section-label">Collection</p>
+      <h1 class="gallery-page-title">Paintings</h1>
+      <p class="gallery-page-sub">Original oil and acrylic works on canvas</p>
+    </div>
+    <div class="container">
+      <div class="gallery-grid" id="paintingsGrid"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ PORTRAITS ═══════════════════════════════ -->
+  <section id="section-portraits" class="page-section hidden">
+    <div class="gallery-page-header container">
+      <button class="back-btn" onclick="navigate('home')">← Back</button>
+      <p class="section-label">Collection</p>
+      <h1 class="gallery-page-title">Portraits</h1>
+      <p class="gallery-page-sub">Intimate studies of the human form and character</p>
+    </div>
+    <div class="container">
+      <div class="gallery-grid" id="portraitsGrid"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ TO ORDER ═══════════════════════════════ -->
+  <section id="section-to-order" class="page-section hidden">
+    <div class="order-page container">
+      <button class="back-btn" onclick="navigate('home')">← Back</button>
+      <div class="order-layout">
+        <div class="order-content">
+          <p class="section-label reveal">Commission</p>
+          <h1 class="order-title reveal">Paintings<br><em>to order</em></h1>
+          <p class="order-desc reveal">
+            Every face holds a world. Every space deserves a work made for it.
+            Commission a portrait or original painting conceived around your vision —
+            crafted with the same care as every piece in this gallery.
+          </p>
+          <ul class="order-features reveal">
+            <li>High-quality oil or acrylic on canvas</li>
+            <li>Any size — from intimate to monumental</li>
+            <li>Direct communication throughout the process</li>
+            <li>Reference photos and revision rounds included</li>
+            <li>Certificate of authenticity provided</li>
+            <li>Worldwide delivery, fully insured</li>
+          </ul>
+          <div class="order-cta reveal">
+            <a href="https://t.me/your_telegram_handle" target="_blank" rel="noopener noreferrer" class="btn-primary btn-telegram">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248-1.97 9.289c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L6.33 14.19l-2.966-.924c-.645-.204-.657-.645.136-.953l11.57-4.461c.537-.194 1.006.131.492 1.396z"/>
+              </svg>
+              Order via Telegram
+            </a>
+            <p class="order-note">Response within 24 hours · All enquiries welcome</p>
+          </div>
+        </div>
+        <div class="order-visual reveal">
+          <img src="https://picsum.photos/seed/order_painting_custom/600/800" alt="Custom commissioned painting example" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ ABOUT ═══════════════════════════════ -->
+  <section id="section-about" class="page-section hidden">
+    <div class="about-page container">
+      <button class="back-btn" onclick="navigate('home')">← Back</button>
+      <div class="about-layout">
+        <div class="about-content">
+          <p class="section-label reveal">About</p>
+          <h1 class="about-title reveal">The artist</h1>
+          <div class="about-body reveal">
+            <p>
+              I paint because silence demands it. Each canvas begins in uncertainty
+              and resolves somewhere between intention and accident — that thin space
+              where something genuine lives.
+            </p>
+            <p>
+              My work spans oils and acrylics, landscapes and portraits, abstraction
+              and the barely-representational. What unites it is a commitment to the
+              physical act of making: the weight of the brush, the smell of linseed oil,
+              the irreversibility of a mark.
+            </p>
+            <p>
+              Original works ship worldwide. Custom commissions are welcome.
+              Reach out via Telegram or email for personal projects.
+            </p>
+          </div>
+          <div class="about-links reveal">
+            <a href="https://t.me/your_telegram_handle" target="_blank" rel="noopener" class="btn-outline">Telegram</a>
+            <button onclick="navigate('contact')" class="btn-ghost">Contact</button>
+          </div>
+        </div>
+        <div class="about-visual reveal">
+          <div class="about-img-wrap">
+            <img src="https://picsum.photos/seed/artist_studio_portrait/600/750" alt="The artist in studio" loading="lazy">
+          </div>
+          <p class="about-caption">In studio, 2024</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ CONTACT ═══════════════════════════════ -->
+  <section id="section-contact" class="page-section hidden">
+    <div class="contact-page container">
+      <button class="back-btn" onclick="navigate('home')">← Back</button>
+      <p class="section-label reveal">Contact</p>
+      <h1 class="contact-title reveal">Get in touch</h1>
+      <div class="contact-grid">
+        <div class="contact-details reveal">
+          <div class="contact-item">
+            <span class="contact-label">Telegram</span>
+            <a href="https://t.me/your_telegram_handle" target="_blank" rel="noopener">@your_telegram_handle</a>
+          </div>
+          <div class="contact-item">
+            <span class="contact-label">Email</span>
+            <a href="mailto:studio@example.com">studio@example.com</a>
+          </div>
+          <div class="contact-item">
+            <span class="contact-label">Shipping</span>
+            <span>Worldwide · Fully insured · Tracked</span>
+          </div>
+          <div class="contact-item">
+            <span class="contact-label">Payment</span>
+            <span>Bitcoin (BTC) · Ethereum (ETH)</span>
+          </div>
+        </div>
+        <form class="contact-form reveal" onsubmit="submitContact(event)" novalidate>
+          <div class="form-group">
+            <label for="c-name">Your name</label>
+            <input type="text" id="c-name" name="name" required autocomplete="name" placeholder="Anna Smith">
+          </div>
+          <div class="form-group">
+            <label for="c-email">Email address</label>
+            <input type="email" id="c-email" name="email" required autocomplete="email" placeholder="anna@example.com">
+          </div>
+          <div class="form-group">
+            <label for="c-subject">Subject</label>
+            <input type="text" id="c-subject" name="subject" placeholder="Commission enquiry">
+          </div>
+          <div class="form-group">
+            <label for="c-message">Message</label>
+            <textarea id="c-message" name="message" rows="5" required placeholder="Tell me about your project..."></textarea>
+          </div>
+          <button type="submit" class="btn-primary">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ ARTWORK DETAIL MODAL ═══════════════════════════════ -->
+  <div class="modal-overlay" id="artworkModal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Artwork detail">
+    <div class="modal-backdrop" onclick="closeArtworkModal()"></div>
+    <div class="modal-panel" role="document">
+      <button class="modal-close" onclick="closeArtworkModal()" aria-label="Close modal">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M1 1l14 14M15 1L1 15"/>
+        </svg>
+      </button>
+      <div class="modal-content" id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════ CHECKOUT MODAL ═══════════════════════════════ -->
+  <div class="modal-overlay" id="checkoutModal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Checkout">
+    <div class="modal-backdrop" onclick="closeCheckout()"></div>
+    <div class="modal-panel checkout-panel" role="document">
+      <button class="modal-close" onclick="closeCheckout()" aria-label="Close checkout">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M1 1l14 14M15 1L1 15"/>
+        </svg>
+      </button>
+      <div class="checkout-inner" id="checkoutContent"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════ TOAST ═══════════════════════════════ -->
+  <div class="toast" id="toast" role="alert" aria-live="assertive" aria-atomic="true"></div>
+
+  <!-- ═══════════════════════════════ FOOTER ═══════════════════════════════ -->
+  <footer class="footer">
+    <div class="footer-inner container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="footer-logo">STUDIO</span>
+          <p>Original art. Worldwide shipping.<br>Crypto payments accepted.</p>
+        </div>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <div class="footer-nav-col">
+            <strong>Collections</strong>
+            <button onclick="navigate('paintings')">Paintings</button>
+            <button onclick="navigate('portraits')">Portraits</button>
+            <button onclick="navigate('to-order')">Custom Order</button>
+          </div>
+          <div class="footer-nav-col">
+            <strong>Studio</strong>
+            <button onclick="navigate('about')">About</button>
+            <button onclick="navigate('contact')">Contact</button>
+            <a href="admin.html">Admin</a>
+          </div>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2024 Studio. All rights reserved.</p>
+        <p class="footer-crypto">Accepting <span>₿</span> BTC · <span>Ξ</span> ETH</p>
+      </div>
+    </div>
+  </footer>
+
+  <script >
+  /* ─────────────────────────────────────────────────────────────
+   STUDIO — Main Script
+   SPA routing · Gallery · Artwork modal · Checkout · Admin sync
+   ───────────────────────────────────────────────────────────── */
+
+'use strict';
+
+/* ═══════════════════════════════════════════════════════════════
+   ARTWORK DATA (seed / localStorage
+═══════════════════════════════════════════════════════════════ */
+const DEFAULT_ARTWORKS = [
+  // ─── Paintings ───
+  {
+    id: 'p1', type: 'painting',
+    title: 'Midnight Bloom',
+    price: 1200,
+    medium: 'Oil on canvas',
+    size: '60 × 80 cm',
+    year: 2024,
+    description: 'A study in deep indigos and smoldering violet — painted during a week of February darkness. The forms emerge half-voluntarily from the ground, neither plant nor smoke.',
+    status: 'available',
+    image: 'https://picsum.photos/seed/midnight_bloom_p/700/900'
+  },
+  {
+    id: 'p2', type: 'painting',
+    title: 'The Weight of Silence',
+    price: 2400,
+    medium: 'Oil on canvas',
+    size: '100 × 120 cm',
+    year: 2024,
+    description: 'A large-format work built over four months. Seven layers of glazing give the surface its unusual depth — shadows that seem to breathe when the light in the room changes.',
+    status: 'available',
+    image: 'https://picsum.photos/seed/weight_silence_p/700/900'
+  },
+  {
+    id: 'p3', type: 'painting',
+    title: 'Cerulean Drift',
+    price: 980,
+    medium: 'Acrylic on canvas',
+    size: '50 × 70 cm',
+    year: 2023,
+    description: 'An early-morning painting, done quickly and kept. The blue is Cerulean straight from the tube, barely touched. Sometimes restraint is the whole work.',
+    status: 'sold',
+    image: 'https://picsum.photos/seed/cerulean_drift_p/700/900'
+  },
+  {
+    id: 'p4', type: 'painting',
+    title: 'Ember Fields',
+    price: 1600,
+    medium: 'Oil on canvas',
+    size: '80 × 100 cm',
+    year: 2024,
+    description: 'The palette came from a remembered landscape — ochre and rust and a single stripe of near-white sky. The fields are not real. They are more real for that.',
+    status: 'available',
+    image: 'https://picsum.photos/seed/ember_fields_p/700/900'
+  },
+  {
+    id: 'p5', type: 'painting',
+    title: 'Forgotten Shore',
+    price: 3200,
+    medium: 'Oil on canvas',
+    size: '120 × 150 cm',
+    year: 2024,
+    description: 'The largest canvas in this series. The horizon sits deliberately low, giving the sky — a dark, pressured thing — almost the entire picture plane. Monumental in scale, quiet in ambition.',
+    status: 'available',
+    image: 'https://picsum.photos/seed/forgotten_shore_p/700/900'
+  },
+  {
+    id: 'p6', type: 'painting',
+    title: 'Dusk Protocol',
+    price: 1100,
+    medium: 'Acrylic on canvas',
+    size: '60 × 60 cm',
+    year: 2023,
+    description: 'Square format suits the subject — a condensed, symmetrical moment just before the light goes. Everything in balance. Everything about to tip.',
+    status: 'available',
+    image: 'https://picsum.photos/seed/dusk_protocol_p/700/900'
+  },
+  // ─── Portraits ───
+  {
+    id: 'r1', type: 'portrait',
+    title: 'Study in Ivory',
+    price: 1800,
+    medium: 'Oil on canvas',
+    size: '50 × 70 cm',
+    year: 2024,
+    description: 'The model sat for six sessions spread over three weeks. The final hour — when she stopped trying to hold the pose — produced the portrait. Everything before it was preparation.',
+    status: 'available',
+    image: 'https://picsum.photos/seed/study_ivory_r/700/900'
+  },
+  {
+    id: 'r2', type: 'portrait',
+    title: 'The Collector',
+    price: 2200,
+    medium: 'Charcoal and oil on canvas',
+    size: '60 × 80 cm',
+    year: 2024,
+    description: 'Begun in charcoal and only partially resolved in oil — the drawing left visible as intention, as evidence. A man with particular habits and a specific quality of attention.',
+    status: 'available',
+    image: 'https://picsum.photos/seed/the_collector_r/700/900'
+  },
+  {
+    id: 'r3', type: 'portrait',
+    title: 'Anonymous No. 3',
+    price: 1500,
+    medium: 'Oil on canvas',
+    size: '50 × 60 cm',
+    year: 2023,
+    description: 'Third in a series of portraits without names. The anonymity is not a refusal — it is an invitation. You bring the story.',
+    status: 'sold',
+    image: 'https://picsum.photos/seed/anonymous_three_r/700/900'
+  },
+  {
+    id: 'r4', type: 'portrait',
+    title: 'Meridian',
+    price: 2800,
+    medium: 'Oil on canvas',
+    size: '80 × 100 cm',
+    year: 2024,
+    description: 'The figure occupies the exact vertical center of the canvas. Everything is formally deliberate. The expression — that is the one accident I kept.',
+    status: 'available',
+    image: 'https://picsum.photos/seed/meridian_portrait_r/700/900'
+  }
+];
+
+/* ─── Load artworks from localStorage or use defaults ─── */
+function loadArtworks() {
+  try {
+    const stored = localStorage.getItem('studio_artworks');
+    if (stored) return JSON.parse(stored);
+  } catch (e) { /* ignore */ }
+  // Save defaults so admin can read them
+  saveArtworks(DEFAULT_ARTWORKS);
+  return DEFAULT_ARTWORKS;
+}
+
+function saveArtworks(arr) {
+  try {
+    localStorage.setItem('studio_artworks', JSON.stringify(arr));
+  } catch (e) { /* ignore */ }
+}
+
+let ARTWORKS = loadArtworks();
+
+/* ═══════════════════════════════════════════════════════════════
+   STATE
+═══════════════════════════════════════════════════════════════ */
+let currentSection = 'home';
+let checkoutArtwork = null;
+let checkoutStep = 1;
+let checkoutDelivery = {};
+let checkoutCrypto = 'btc';
+
+const CRYPTO_WALLETS = {
+  btc: '1A1zP1eP5QGefi2DMPTfTL5SLmv7Divfna',
+  eth: '0x742d35Cc6634C0532925a3b8D4C9C8D5e3f1b2a3'
+};
+
+/* ═══════════════════════════════════════════════════════════════
+   NAVIGATION (SPA)
+═══════════════════════════════════════════════════════════════ */
+function navigate(section) {
+  // Hide all sections
+  document.querySelectorAll('.page-section').forEach(el => {
+    el.classList.remove('active');
+    el.classList.add('hidden');
+  });
+
+  // Show target
+  const target = document.getElementById('section-' + section);
+  if (!target) return;
+  target.classList.remove('hidden');
+  target.classList.add('active');
+
+  currentSection = section;
+
+  // Scroll to top
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  // Render galleries when navigating to them
+  if (section === 'paintings') renderGallery('paintings');
+  if (section === 'portraits') renderGallery('portraits');
+
+  // Close mobile nav if open
+  closeMobileNav();
+
+  // Re-init observers for the newly visible section
+  setTimeout(initRevealObserver, 80);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   GALLERY RENDERING
+═══════════════════════════════════════════════════════════════ */
+function renderGallery(type) {
+  const grid = document.getElementById(type === 'paintings' ? 'paintingsGrid' : 'portraitsGrid');
+  if (!grid) return;
+
+  ARTWORKS = loadArtworks(); // Refresh from storage (admin might have changed)
+  const items = ARTWORKS.filter(a => a.type === type);
+
+  grid.innerHTML = items.map(a => artworkCardHTML(a)).join('');
+  initRevealObserver();
+}
+
+function renderFeatured() {
+  const grid = document.getElementById('featuredGrid');
+  if (!grid) return;
+
+  ARTWORKS = loadArtworks();
+  // Pick 3 available artworks — 2 paintings + 1 portrait
+  const paintings = ARTWORKS.filter(a => a.type === 'painting' && a.status === 'available').slice(0, 2);
+  const portraits = ARTWORKS.filter(a => a.type === 'portrait' && a.status === 'available').slice(0, 1);
+  const featured = [...paintings, ...portraits];
+
+  grid.innerHTML = featured.map(a => artworkCardHTML(a)).join('');
+}
+
+function artworkCardHTML(artwork) {
+  const isSold = artwork.status === 'sold';
+  return `
+    <div class="artwork-card reveal" onclick="openArtwork('${artwork.id}')" 
+         tabindex="0" role="button" aria-label="View ${artwork.title}"
+         onkeydown="if(event.key==='Enter') openArtwork('${artwork.id}')">
+      <div class="artwork-img-wrap">
+        <img src="${artwork.image}" alt="${artwork.title}" loading="lazy"
+             onerror="this.src='https://picsum.photos/seed/${artwork.id}_fallback/700/900'">
+        <span class="artwork-status-badge ${isSold ? 'badge-sold' : 'badge-available'}">
+          ${isSold ? 'Sold' : 'Available'}
+        </span>
+      </div>
+      <div class="artwork-info">
+        <h3 class="artwork-title">${artwork.title}</h3>
+        <p class="artwork-meta">${artwork.medium} · ${artwork.size}</p>
+        <p class="artwork-price ${isSold ? 'sold-price' : ''}">$${artwork.price.toLocaleString()}</p>
+      </div>
+    </div>`;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ARTWORK MODAL
+═══════════════════════════════════════════════════════════════ */
+function openArtwork(id) {
+  const artwork = ARTWORKS.find(a => a.id === id);
+  if (!artwork) return;
+
+  const isSold = artwork.status === 'sold';
+  const modal = document.getElementById('artworkModal');
+  const content = document.getElementById('modalContent');
+
+  content.innerHTML = `
+    <div class="modal-img-side">
+      <img src="${artwork.image}" alt="${artwork.title}"
+           onerror="this.src='https://picsum.photos/seed/${artwork.id}_modal/700/900'">
+    </div>
+    <div class="modal-info-side">
+      <p class="modal-category">${artwork.type === 'painting' ? 'Painting' : 'Portrait'}</p>
+      <h2 class="modal-title">${artwork.title}</h2>
+      <div class="modal-details">
+        <div class="modal-detail-row">
+          <span class="modal-detail-label">Medium</span>
+          <span class="modal-detail-val">${artwork.medium}</span>
+        </div>
+        <div class="modal-detail-row">
+          <span class="modal-detail-label">Size</span>
+          <span class="modal-detail-val">${artwork.size}</span>
+        </div>
+        <div class="modal-detail-row">
+          <span class="modal-detail-label">Year</span>
+          <span class="modal-detail-val">${artwork.year}</span>
+        </div>
+        <div class="modal-detail-row">
+          <span class="modal-detail-label">Shipping</span>
+          <span class="modal-detail-val">Worldwide, insured</span>
+        </div>
+      </div>
+      <p class="modal-desc">${artwork.description}</p>
+      <div class="modal-price-row">
+        <span class="modal-price">$${artwork.price.toLocaleString()}</span>
+        <span class="modal-status ${isSold ? 'sold' : 'available'}">${isSold ? 'Sold' : 'Available'}</span>
+      </div>
+      ${isSold
+        ? `<button class="btn-ghost modal-buy-btn" disabled style="opacity:0.45;cursor:not-allowed">This work has sold</button>`
+        : `<button class="btn-primary modal-buy-btn" onclick="startCheckout('${artwork.id}')">Buy This Work →</button>`
+      }
+    </div>`;
+
+  modal.classList.add('open');
+  modal.removeAttribute('aria-hidden');
+  document.body.style.overflow = 'hidden';
+
+  // Trap focus
+  const firstFocusable = modal.querySelector('button, [tabindex]');
+  if (firstFocusable) firstFocusable.focus();
+}
+
+function closeArtworkModal() {
+  const modal = document.getElementById('artworkModal');
+  modal.classList.remove('open');
+  modal.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   CHECKOUT FLOW
+═══════════════════════════════════════════════════════════════ */
+function startCheckout(artworkId) {
+  checkoutArtwork = ARTWORKS.find(a => a.id === artworkId);
+  if (!checkoutArtwork) return;
+
+  // Close artwork modal first
+  closeArtworkModal();
+
+  checkoutStep = 1;
+  checkoutDelivery = {};
+  checkoutCrypto = 'btc';
+
+  const modal = document.getElementById('checkoutModal');
+  modal.classList.add('open');
+  modal.removeAttribute('aria-hidden');
+  document.body.style.overflow = 'hidden';
+
+  renderCheckoutStep();
+}
+
+function closeCheckout() {
+  const modal = document.getElementById('checkoutModal');
+  modal.classList.remove('open');
+  modal.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+}
+
+function renderCheckoutStep() {
+  const content = document.getElementById('checkoutContent');
+  const totalSteps = 4;
+
+  // Step indicators
+  const stepsHTML = Array.from({ length: totalSteps }, (_, i) => {
+    const n = i + 1;
+    const cls = n < checkoutStep ? 'done' : n === checkoutStep ? 'active' : '';
+    const lineClass = n < checkoutStep ? 'done' : '';
+    return `<div class="checkout-step-dot ${cls}">${n < checkoutStep ? '✓' : n}</div>
+            ${n < totalSteps ? `<div class="checkout-step-line ${lineClass}"></div>` : ''}`;
+  }).join('');
+
+  let bodyHTML = '';
+
+  if (checkoutStep === 1) {
+    bodyHTML = `
+      <h2 class="checkout-section-title">Order Summary</h2>
+      <p class="checkout-section-sub">Review your selected work before continuing.</p>
+      <div class="order-summary-card">
+        <img class="order-summary-img" src="${checkoutArtwork.image}" alt="${checkoutArtwork.title}"
+             onerror="this.src='https://picsum.photos/seed/checkout_fallback/200/260'">
+        <div class="order-summary-info">
+          <h4>${checkoutArtwork.title}</h4>
+          <p>${checkoutArtwork.medium} · ${checkoutArtwork.size}</p>
+          <p>${checkoutArtwork.year}</p>
+          <div class="order-summary-price">$${checkoutArtwork.price.toLocaleString()}</div>
+        </div>
+      </div>
+      <div class="form-group" style="margin-bottom: 8px;">
+        <label>Shipping</label>
+        <div style="padding: 12px 16px; background: var(--bg-card-2); border-radius: 10px; border: 1px solid var(--border); font-size:13px; color: var(--text-muted);">
+          ✈ Worldwide shipping included · Fully insured
+        </div>
+      </div>
+      <div class="checkout-nav">
+        <button class="btn-outline" onclick="closeCheckout()">Cancel</button>
+        <button class="btn-primary" onclick="checkoutNext()">Continue to Delivery →</button>
+      </div>`;
+  }
+
+  else if (checkoutStep === 2) {
+    const d = checkoutDelivery;
+    bodyHTML = `
+      <h2 class="checkout-section-title">Delivery Details</h2>
+      <p class="checkout-section-sub">Your artwork will be shipped to this address.</p>
+      <form id="deliveryForm" onsubmit="submitDelivery(event)">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px;">
+          <div class="form-group">
+            <label for="d-name">Full name *</label>
+            <input type="text" id="d-name" required autocomplete="name" placeholder="Anna Smith" value="${d.name||''}">
+          </div>
+          <div class="form-group">
+            <label for="d-email">Email address *</label>
+            <input type="email" id="d-email" required autocomplete="email" placeholder="anna@example.com" value="${d.email||''}">
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom:16px;">
+          <label for="d-address">Street address *</label>
+          <input type="text" id="d-address" required autocomplete="street-address" placeholder="123 Main Street, Apt 4" value="${d.address||''}">
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-bottom:16px;">
+          <div class="form-group">
+            <label for="d-city">City *</label>
+            <input type="text" id="d-city" required autocomplete="address-level2" placeholder="London" value="${d.city||''}">
+          </div>
+          <div class="form-group">
+            <label for="d-state">State / Region</label>
+            <input type="text" id="d-state" autocomplete="address-level1" placeholder="England" value="${d.state||''}">
+          </div>
+          <div class="form-group">
+            <label for="d-zip">ZIP / Postcode *</label>
+            <input type="text" id="d-zip" required autocomplete="postal-code" placeholder="SW1A 1AA" value="${d.zip||''}">
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom:24px;">
+          <label for="d-country">Country *</label>
+          <input type="text" id="d-country" required autocomplete="country-name" placeholder="United Kingdom" value="${d.country||''}">
+        </div>
+        <div class="checkout-nav">
+          <button type="button" class="btn-outline" onclick="checkoutBack()">← Back</button>
+          <button type="submit" class="btn-primary">Continue to Payment →</button>
+        </div>
+      </form>`;
+  }
+
+  else if (checkoutStep === 3) {
+    const wallet = CRYPTO_WALLETS[checkoutCrypto];
+    const qrData = encodeURIComponent(checkoutCrypto === 'btc' ? `bitcoin:${wallet}?amount=...` : `ethereum:${wallet}`);
+    bodyHTML = `
+      <h2 class="checkout-section-title">Crypto Payment</h2>
+      <p class="checkout-section-sub">Send exactly $${checkoutArtwork.price.toLocaleString()} worth to the address below.</p>
+      <div class="crypto-tabs">
+        <button class="crypto-tab ${checkoutCrypto==='btc'?'active':''}" onclick="setCrypto('btc')">₿ Bitcoin (BTC)</button>
+        <button class="crypto-tab ${checkoutCrypto==='eth'?'active':''}" onclick="setCrypto('eth')">Ξ Ethereum (ETH)</button>
+      </div>
+      <div class="wallet-block">
+        <p class="wallet-label">${checkoutCrypto === 'btc' ? 'Bitcoin' : 'Ethereum'} Wallet Address</p>
+        <div class="wallet-addr-row">
+          <span class="wallet-addr" id="walletAddr">${wallet}</span>
+          <button class="copy-btn" onclick="copyWallet()">Copy</button>
+        </div>
+      </div>
+      <div class="qr-placeholder">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?data=${qrData}&size=160x160&bgcolor=161618&color=c9a96e&margin=8"
+             alt="Payment QR code" width="160" height="160"
+             onerror="this.style.display='none';this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;height:100%;font-size:11px;color:var(--text-muted);text-align:center;padding:8px\'>QR Code<br>Placeholder</div>'">
+      </div>
+      <p class="payment-note">
+        Send payment to the address above, then click "I Have Paid" to confirm your order.<br>
+        Your artwork will be prepared for shipping once the transaction is verified.
+      </p>
+      <div class="checkout-nav">
+        <button class="btn-outline" onclick="checkoutBack()">← Back</button>
+        <button class="btn-primary" onclick="confirmPayment()">I Have Paid ✓</button>
+      </div>`;
+  }
+
+  else if (checkoutStep === 4) {
+    const d = checkoutDelivery;
+    bodyHTML = `
+      <div class="checkout-success">
+        <div class="success-icon">✓</div>
+        <h2 class="success-title">Order Confirmed</h2>
+        <p class="success-sub">
+          Thank you. Your order has been received and will be processed shortly.
+          You'll be contacted at ${d.email || 'your email'} with shipping details.
+        </p>
+        <div class="order-confirm-summary">
+          <h4>Order Summary</h4>
+          <div class="confirm-row">
+            <span>Work</span><span>${checkoutArtwork.title}</span>
+          </div>
+          <div class="confirm-row">
+            <span>Price</span><span>$${checkoutArtwork.price.toLocaleString()}</span>
+          </div>
+          <div class="confirm-row">
+            <span>Payment</span><span>${checkoutCrypto.toUpperCase()}</span>
+          </div>
+          <div class="confirm-row">
+            <span>Ship to</span><span>${d.city || '—'}, ${d.country || '—'}</span>
+          </div>
+          <div class="confirm-row">
+            <span>Contact</span><span>${d.email || '—'}</span>
+          </div>
+        </div>
+        <button class="btn-outline" onclick="closeCheckout(); navigate('home')">Back to Gallery</button>
+      </div>`;
+  }
+
+  content.innerHTML = `
+    <div class="checkout-steps">${stepsHTML}</div>
+    ${bodyHTML}`;
+}
+
+function checkoutNext() {
+  checkoutStep = Math.min(checkoutStep + 1, 4);
+  renderCheckoutStep();
+}
+
+function checkoutBack() {
+  checkoutStep = Math.max(checkoutStep - 1, 1);
+  renderCheckoutStep();
+}
+
+function submitDelivery(e) {
+  e.preventDefault();
+  const f = e.target;
+  checkoutDelivery = {
+    name:    f.querySelector('#d-name').value,
+    email:   f.querySelector('#d-email').value,
+    address: f.querySelector('#d-address').value,
+    city:    f.querySelector('#d-city').value,
+    state:   f.querySelector('#d-state').value,
+    zip:     f.querySelector('#d-zip').value,
+    country: f.querySelector('#d-country').value,
+  };
+  // Save to localStorage
+  try {
+    localStorage.setItem('studio_pending_order', JSON.stringify({
+      artwork: checkoutArtwork,
+      delivery: checkoutDelivery,
+      timestamp: Date.now()
+    }));
+  } catch(err) { /* ignore */ }
+  checkoutNext();
+}
+
+function setCrypto(coin) {
+  checkoutCrypto = coin;
+  renderCheckoutStep();
+}
+
+function copyWallet() {
+  const addr = CRYPTO_WALLETS[checkoutCrypto];
+  navigator.clipboard.writeText(addr).then(() => {
+    showToast('Address copied to clipboard ✓', 'success');
+  }).catch(() => {
+    // Fallback
+    const el = document.createElement('textarea');
+    el.value = addr;
+    el.style.position = 'fixed';
+    el.style.opacity = '0';
+    document.body.appendChild(el);
+    el.select();
+    document.execCommand('copy');
+    document.body.removeChild(el);
+    showToast('Address copied ✓', 'success');
+  });
+}
+
+function confirmPayment() {
+  checkoutNext(); // Go to success step
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   CONTACT FORM
+═══════════════════════════════════════════════════════════════ */
+function submitContact(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('button[type="submit"]');
+  btn.textContent = 'Sending...';
+  btn.disabled = true;
+
+  setTimeout(() => {
+    showToast('Message sent — thank you!', 'success');
+    e.target.reset();
+    btn.textContent = 'Send Message';
+    btn.disabled = false;
+  }, 1200);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   TOAST NOTIFICATIONS
+═══════════════════════════════════════════════════════════════ */
+let toastTimer = null;
+
+function showToast(message, type = '') {
+  const toast = document.getElementById('toast');
+  toast.textContent = message;
+  toast.className = 'toast show' + (type ? ' toast-' + type : '');
+
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toast.className = 'toast';
+  }, 3200);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   NAVBAR SCROLL EFFECT
+═══════════════════════════════════════════════════════════════ */
+function initNavbarScroll() {
+  const navbar = document.getElementById('navbar');
+  const onScroll = () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 20);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   MOBILE NAV
+═══════════════════════════════════════════════════════════════ */
+function toggleMobileNav() {
+  const hamburger = document.getElementById('hamburger');
+  const mobileNav = document.getElementById('mobileNav');
+  const isOpen = hamburger.classList.contains('open');
+
+  if (isOpen) {
+    closeMobileNav();
+  } else {
+    hamburger.classList.add('open');
+    hamburger.setAttribute('aria-expanded', 'true');
+    mobileNav.classList.add('open');
+    mobileNav.style.display = 'flex';
+    mobileNav.removeAttribute('aria-hidden');
+  }
+}
+
+function closeMobileNav() {
+  const hamburger = document.getElementById('hamburger');
+  const mobileNav = document.getElementById('mobileNav');
+  hamburger.classList.remove('open');
+  hamburger.setAttribute('aria-expanded', 'false');
+  mobileNav.classList.remove('open');
+  mobileNav.setAttribute('aria-hidden', 'true');
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   REVEAL ANIMATIONS (IntersectionObserver)
+═══════════════════════════════════════════════════════════════ */
+function initRevealObserver() {
+  const els = document.querySelectorAll('.reveal:not(.visible):not(.hero .reveal)');
+  if (!els.length) return;
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+  );
+
+  els.forEach(el => observer.observe(el));
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   HERO IMAGE PARALLAX INIT
+═══════════════════════════════════════════════════════════════ */
+function initHeroImage() {
+  const heroImg = document.querySelector('.hero-img');
+  if (!heroImg) return;
+  heroImg.addEventListener('load', () => {
+    heroImg.classList.add('loaded');
+  });
+  // Trigger if already loaded
+  if (heroImg.complete) heroImg.classList.add('loaded');
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   KEYBOARD ACCESSIBILITY
+═══════════════════════════════════════════════════════════════ */
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    const artworkModal = document.getElementById('artworkModal');
+    const checkoutModal = document.getElementById('checkoutModal');
+    if (artworkModal.classList.contains('open')) closeArtworkModal();
+    if (checkoutModal.classList.contains('open')) closeCheckout();
+    if (document.getElementById('hamburger').classList.contains('open')) closeMobileNav();
+  }
+});
+
+/* ═══════════════════════════════════════════════════════════════
+   INIT
+═══════════════════════════════════════════════════════════════ */
+document.addEventListener('DOMContentLoaded', () => {
+  initNavbarScroll();
+  initHeroImage();
+  renderFeatured();
+  initRevealObserver();
+
+  // Handle browser back/forward (basic)
+  const hash = window.location.hash.replace('#', '');
+  const validSections = ['home', 'paintings', 'portraits', 'to-order', 'about', 'contact'];
+  if (hash && validSections.includes(hash)) {
+    navigate(hash);
+  }
+});
+
+</script>
+</body>
+</html>

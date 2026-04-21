@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+  <!-- ─── SIDEBAR ─── -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="index.html" class="sidebar-logo">STUDIO</a>
+      <span class="sidebar-badge">Admin</span>
+    </div>
+    <nav class="sidebar-nav">
+      <button class="sidebar-item active" id="nav-all" onclick="showView('all')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        All Artworks
+        <span class="sidebar-count" id="countAll">0</span>
+      </button>
+      <button class="sidebar-item" id="nav-paintings" onclick="showView('paintings')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+        Paintings
+        <span class="sidebar-count" id="countPaintings">0</span>
+      </button>
+      <button class="sidebar-item" id="nav-portraits" onclick="showView('portraits')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        Portraits
+        <span class="sidebar-count" id="countPortraits">0</span>
+      </button>
+      <button class="sidebar-item" id="nav-add" onclick="showView('add')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        Add Artwork
+      </button>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="index.html" class="sidebar-return">← Back to Site</a>
+    </div>
+  </aside>
+
+  <!-- ─── MAIN CONTENT ─── -->
+  <main class="admin-main">
+    <!-- Header -->
+    <div class="admin-topbar">
+      <div class="admin-topbar-inner">
+        <div id="viewTitle" class="topbar-title">All Artworks</div>
+        <div class="topbar-actions">
+          <div class="search-wrap">
+            <input type="text" id="searchInput" placeholder="Search artworks..." oninput="filterArtworks()" autocomplete="off">
+          </div>
+          <button class="btn-admin-primary" onclick="showView('add')">+ Add New</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Artworks List View -->
+    <div id="view-all" class="view active">
+      <div class="artwork-table-wrap">
+        <div class="artwork-table-head">
+          <span>Artwork</span>
+          <span>Type</span>
+          <span>Price</span>
+          <span>Size</span>
+          <span>Status</span>
+          <span>Actions</span>
+        </div>
+        <div id="artworksList"></div>
+      </div>
+    </div>
+
+    <!-- Add / Edit Artwork View -->
+    <div id="view-add" class="view">
+      <div class="form-card">
+        <h2 class="form-card-title" id="formTitle">Add New Artwork</h2>
+        <form id="artworkForm" onsubmit="saveArtwork(event)">
+          <input type="hidden" id="editId">
+          <div class="form-two-col">
+            <div class="form-group">
+              <label for="f-title">Title *</label>
+              <input type="text" id="f-title" required placeholder="Midnight Bloom">
+            </div>
+            <div class="form-group">
+              <label for="f-type">Type *</label>
+              <select id="f-type" required>
+                <option value="">Select type</option>
+                <option value="painting">Painting</option>
+                <option value="portrait">Portrait</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-two-col">
+            <div class="form-group">
+              <label for="f-price">Price (USD) *</label>
+              <input type="number" id="f-price" required min="1" placeholder="1200">
+            </div>
+            <div class="form-group">
+              <label for="f-year">Year *</label>
+              <input type="number" id="f-year" required min="1900" max="2100" placeholder="2024">
+            </div>
+          </div>
+          <div class="form-two-col">
+            <div class="form-group">
+              <label for="f-medium">Medium *</label>
+              <input type="text" id="f-medium" required placeholder="Oil on canvas">
+            </div>
+            <div class="form-group">
+              <label for="f-size">Size *</label>
+              <input type="text" id="f-size" required placeholder="60 × 80 cm">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="f-desc">Description *</label>
+            <textarea id="f-desc" required rows="4" placeholder="A quiet study in muted tones..."></textarea>
+          </div>
+          <div class="form-group">
+            <label for="f-image">Image URL or Base64</label>
+            <input type="text" id="f-image" placeholder="https://example.com/painting.jpg">
+            <p class="form-hint">Paste a direct image URL, or upload an image and paste the base64 string.</p>
+          </div>
+          <div class="form-group">
+            <label>Or upload image file</label>
+            <input type="file" id="f-file" accept="image/*" onchange="handleImageUpload(event)">
+          </div>
+          <div class="image-preview-wrap" id="imagePreviewWrap" style="display:none">
+            <img id="imagePreview" src="" alt="Preview">
+          </div>
+          <div class="form-group">
+            <label for="f-status">Status</label>
+            <select id="f-status">
+              <option value="available">Available</option>
+              <option value="sold">Sold</option>
+            </select>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn-admin-outline" onclick="cancelEdit()">Cancel</button>
+            <button type="submit" class="btn-admin-primary" id="saveBtn">Save Artwork</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ─── DELETE CONFIRM DIALOG ─── -->
+  <div class="dialog-overlay" id="deleteDialog" aria-hidden="true">
+    <div class="dialog-box">
+      <h3>Delete Artwork</h3>
+      <p>Are you sure you want to delete <strong id="deleteArtworkName"></strong>? This cannot be undone.</p>
+      <div class="dialog-actions">
+        <button class="btn-admin-outline" onclick="closeDeleteDialog()">Cancel</button>
+        <button class="btn-admin-danger" onclick="confirmDelete()">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── TOAST ─── -->
+  <div class="toast" id="adminToast"></div>
+
+  <script>
+/* ─────────────────────────────────────────────────────────────
+   STUDIO ADMIN — Script
+   Manage artworks via localStorage
+   ───────────────────────────────────────────────────────────── */
+
+'use strict';
+
+/* ═══════════════════════════════════════════════════════════════
+   DATA
+═══════════════════════════════════════════════════════════════ */
+let artworks = [];
+let currentView = 'all';
+let pendingDeleteId = null;
+let searchQuery = '';
+
+function loadArtworks() {
+  try {
+    const stored = localStorage.getItem('studio_artworks');
+    if (stored) {
+      artworks = JSON.parse(stored);
+      return;
+    }
+  } catch (e) { /* ignore */ }
+  artworks = [];
+}
+
+function persistArtworks() {
+  try {
+    localStorage.setItem('studio_artworks', JSON.stringify(artworks));
+  } catch (e) {
+    showAdminToast('Storage error — changes may not save', 'error');
+  }
+}
+
+function generateId(type) {
+  const prefix = type === 'painting' ? 'p' : 'r';
+  const timestamp = Date.now().toString(36);
+  const rand = Math.random().toString(36).slice(2, 5);
+  return prefix + timestamp + rand;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   VIEW MANAGEMENT
+═══════════════════════════════════════════════════════════════ */
+function showView(view) {
+  currentView = view;
+
+  // Update sidebar active state
+  document.querySelectorAll('.sidebar-item').forEach(el => el.classList.remove('active'));
+  const navEl = document.getElementById('nav-' + (view === 'add' || view === 'edit' ? 'add' : view === 'paintings' || view === 'portraits' ? view : 'all'));
+  if (navEl) navEl.classList.add('active');
+
+  // Toggle views
+  document.querySelectorAll('.view').forEach(el => el.classList.remove('active'));
+  const viewEl = document.getElementById('view-' + (view === 'paintings' || view === 'portraits' ? 'all' : view === 'edit' ? 'add' : view));
+  if (viewEl) viewEl.classList.add('active');
+
+  // Update title
+  const titles = {
+    all: 'All Artworks',
+    paintings: 'Paintings',
+    portraits: 'Portraits',
+    add: 'Add New Artwork',
+    edit: 'Edit Artwork'
+  };
+  document.getElementById('viewTitle').textContent = titles[view] || 'All Artworks';
+
+  // Render content
+  if (view === 'all' || view === 'paintings' || view === 'portraits') {
+    const type = view === 'all' ? null : view.slice(0, -1); // 'painting' or 'portrait'
+    renderArtworksList(type);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   RENDER ARTWORKS LIST
+═══════════════════════════════════════════════════════════════ */
+function renderArtworksList(typeFilter = null) {
+  const container = document.getElementById('artworksList');
+  if (!container) return;
+
+  let filtered = artworks;
+
+  if (typeFilter) {
+    filtered = filtered.filter(a => a.type === typeFilter);
+  }
+
+  if (searchQuery) {
+    const q = searchQuery.toLowerCase();
+    filtered = filtered.filter(a =>
+      a.title.toLowerCase().includes(q) ||
+      a.medium.toLowerCase().includes(q) ||
+      (a.description || '').toLowerCase().includes(q)
+    );
+  }
+
+  updateCounts();
+
+  if (filtered.length === 0) {
+    container.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-icon">🖼</div>
+        <strong>No artworks found</strong>
+        <p>${searchQuery ? 'Try a different search term.' : 'Click "Add New" to create your first artwork.'}</p>
+      </div>`;
+    return;
+  }
+
+  container.innerHTML = filtered.map(artwork => {
+    const isSold = artwork.status === 'sold';
+    return `
+      <div class="artwork-row" id="row-${artwork.id}">
+        <div class="row-artwork">
+          <img class="row-thumb" src="${artwork.image || ''}"
+               alt="${artwork.title}"
+               onerror="this.src='https://picsum.photos/seed/${artwork.id}/200/260'"
+               loading="lazy">
+          <div>
+            <div class="row-title">${artwork.title}</div>
+            <div class="row-year">${artwork.year}</div>
+          </div>
+        </div>
+        <div class="row-type">${artwork.type}</div>
+        <div class="row-price">$${Number(artwork.price).toLocaleString()}</div>
+        <div class="row-size">${artwork.size}</div>
+        <div>
+          <button class="status-pill status-${isSold ? 'sold' : 'available'}"
+                  onclick="toggleStatus('${artwork.id}')"
+                  title="Click to toggle status">
+            ${isSold ? 'Sold' : 'Available'}
+          </button>
+        </div>
+        <div class="row-actions">
+          <button class="action-btn edit" onclick="editArtwork('${artwork.id}')">Edit</button>
+          <button class="action-btn delete" onclick="openDeleteDialog('${artwork.id}')">Delete</button>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function updateCounts() {
+  document.getElementById('countAll').textContent = artworks.length;
+  document.getElementById('countPaintings').textContent = artworks.filter(a => a.type === 'painting').length;
+  document.getElementById('countPortraits').textContent = artworks.filter(a => a.type === 'portrait').length;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   FILTER / SEARCH
+═══════════════════════════════════════════════════════════════ */
+function filterArtworks() {
+  searchQuery = document.getElementById('searchInput').value.trim();
+  const type = currentView === 'paintings' ? 'painting' : currentView === 'portraits' ? 'portrait' : null;
+  renderArtworksList(type);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   TOGGLE STATUS
+═══════════════════════════════════════════════════════════════ */
+function toggleStatus(id) {
+  const artwork = artworks.find(a => a.id === id);
+  if (!artwork) return;
+
+  artwork.status = artwork.status === 'available' ? 'sold' : 'available';
+  persistArtworks();
+
+  const type = currentView === 'paintings' ? 'painting' : currentView === 'portraits' ? 'portrait' : null;
+  renderArtworksList(type);
+  showAdminToast(`"${artwork.title}" marked as ${artwork.status}`, 'success');
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   EDIT ARTWORK
+═══════════════════════════════════════════════════════════════ */
+function editArtwork(id) {
+  const artwork = artworks.find(a => a.id === id);
+  if (!artwork) return;
+
+  // Populate form
+  document.getElementById('editId').value = artwork.id;
+  document.getElementById('f-title').value = artwork.title || '';
+  document.getElementById('f-type').value = artwork.type || '';
+  document.getElementById('f-price').value = artwork.price || '';
+  document.getElementById('f-year').value = artwork.year || '';
+  document.getElementById('f-medium').value = artwork.medium || '';
+  document.getElementById('f-size').value = artwork.size || '';
+  document.getElementById('f-desc').value = artwork.description || '';
+  document.getElementById('f-image').value = artwork.image || '';
+  document.getElementById('f-status').value = artwork.status || 'available';
+
+  // Show image preview if URL
+  if (artwork.image) {
+    showImagePreview(artwork.image);
+  } else {
+    hideImagePreview();
+  }
+
+  document.getElementById('formTitle').textContent = 'Edit Artwork';
+  document.getElementById('saveBtn').textContent = 'Save Changes';
+  currentView = 'edit';
+  showView('edit');
+}
+
+function cancelEdit() {
+  resetForm();
+  showView('all');
+}
+
+function resetForm() {
+  document.getElementById('artworkForm').reset();
+  document.getElementById('editId').value = '';
+  document.getElementById('formTitle').textContent = 'Add New Artwork';
+  document.getElementById('saveBtn').textContent = 'Save Artwork';
+  hideImagePreview();
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   SAVE ARTWORK (Add or Edit)
+═══════════════════════════════════════════════════════════════ */
+function saveArtwork(e) {
+  e.preventDefault();
+
+  const editId = document.getElementById('editId').value;
+  const imageInput = document.getElementById('f-image').value.trim();
+
+  const artworkData = {
+    title:       document.getElementById('f-title').value.trim(),
+    type:        document.getElementById('f-type').value,
+    price:       parseInt(document.getElementById('f-price').value, 10),
+    year:        parseInt(document.getElementById('f-year').value, 10),
+    medium:      document.getElementById('f-medium').value.trim(),
+    size:        document.getElementById('f-size').value.trim(),
+    description: document.getElementById('f-desc').value.trim(),
+    image:       imageInput,
+    status:      document.getElementById('f-status').value,
+  };
+
+  if (editId) {
+    // Update existing
+    const idx = artworks.findIndex(a => a.id === editId);
+    if (idx !== -1) {
+      artworks[idx] = { ...artworks[idx], ...artworkData };
+      showAdminToast(`"${artworkData.title}" updated`, 'success');
+    }
+  } else {
+    // Add new
+    const newArtwork = {
+      id: generateId(artworkData.type),
+      ...artworkData
+    };
+    // Use placeholder if no image
+    if (!newArtwork.image) {
+      newArtwork.image = `https://picsum.photos/seed/${newArtwork.id}/700/900`;
+    }
+    artworks.unshift(newArtwork);
+    showAdminToast(`"${artworkData.title}" added`, 'success');
+  }
+
+  persistArtworks();
+  resetForm();
+  showView('all');
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   DELETE ARTWORK
+═══════════════════════════════════════════════════════════════ */
+function openDeleteDialog(id) {
+  const artwork = artworks.find(a => a.id === id);
+  if (!artwork) return;
+
+  pendingDeleteId = id;
+  document.getElementById('deleteArtworkName').textContent = artwork.title;
+  document.getElementById('deleteDialog').classList.add('open');
+  document.getElementById('deleteDialog').removeAttribute('aria-hidden');
+}
+
+function closeDeleteDialog() {
+  pendingDeleteId = null;
+  document.getElementById('deleteDialog').classList.remove('open');
+  document.getElementById('deleteDialog').setAttribute('aria-hidden', 'true');
+}
+
+function confirmDelete() {
+  if (!pendingDeleteId) return;
+
+  const artwork = artworks.find(a => a.id === pendingDeleteId);
+  artworks = artworks.filter(a => a.id !== pendingDeleteId);
+  persistArtworks();
+  closeDeleteDialog();
+
+  const type = currentView === 'paintings' ? 'painting' : currentView === 'portraits' ? 'portrait' : null;
+  renderArtworksList(type);
+  updateCounts();
+
+  showAdminToast(`"${artwork?.title || 'Artwork'}" deleted`, 'success');
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   IMAGE UPLOAD (base64)
+═══════════════════════════════════════════════════════════════ */
+function handleImageUpload(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+
+  if (file.size > 5 * 1024 * 1024) {
+    showAdminToast('Image too large (max 5MB)', 'error');
+    return;
+  }
+
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    const base64 = ev.target.result;
+    document.getElementById('f-image').value = base64;
+    showImagePreview(base64);
+  };
+  reader.onerror = () => showAdminToast('Failed to read image', 'error');
+  reader.readAsDataURL(file);
+}
+
+function showImagePreview(src) {
+  const wrap = document.getElementById('imagePreviewWrap');
+  const img = document.getElementById('imagePreview');
+  img.src = src;
+  wrap.style.display = 'block';
+}
+
+function hideImagePreview() {
+  document.getElementById('imagePreviewWrap').style.display = 'none';
+  document.getElementById('imagePreview').src = '';
+}
+
+/* Watch image URL input for preview */
+document.addEventListener('DOMContentLoaded', () => {
+  const imageInput = document.getElementById('f-image');
+  if (imageInput) {
+    imageInput.addEventListener('blur', () => {
+      const val = imageInput.value.trim();
+      if (val && (val.startsWith('http') || val.startsWith('data:'))) {
+        showImagePreview(val);
+      } else {
+        hideImagePreview();
+      }
+    });
+  }
+});
+
+/* ═══════════════════════════════════════════════════════════════
+   TOAST
+═══════════════════════════════════════════════════════════════ */
+let toastTimer = null;
+
+function showAdminToast(message, type = '') {
+  const toast = document.getElementById('adminToast');
+  toast.textContent = message;
+  toast.className = 'toast show' + (type ? ' toast-' + type : '');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toast.className = 'toast';
+  }, 3000);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   KEYBOARD
+═══════════════════════════════════════════════════════════════ */
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    closeDeleteDialog();
+  }
+});
+
+/* ═══════════════════════════════════════════════════════════════
+   INIT
+═══════════════════════════════════════════════════════════════ */
+document.addEventListener('DOMContentLoaded', () => {
+  loadArtworks();
+  updateCounts();
+  renderArtworksList();
+});
+
+</script>
+</body>
+</html>
